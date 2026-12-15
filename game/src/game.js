@@ -43,6 +43,7 @@ export class TwinHunt {
       if (e.key === 'p' || e.key === 'P' || e.key === ' ') { e.preventDefault(); this.togglePause(); }
       if (e.key >= '1' && e.key <= String(LEVELS.length)) this.startLevel(Number(e.key) - 1);
       if (e.key === 'r' || e.key === 'R') this.startLevel(this.levelIndex);
+      if (e.key === 'n' || e.key === 'N') this.startLevel(Math.min(LEVELS.length - 1, this.levelIndex + 1));
     });
     const dots = $('levelDots');
     LEVELS.forEach((lv, i) => {
