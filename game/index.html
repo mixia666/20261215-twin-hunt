@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Hunt — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span class="eye a"></span><span class="eye b"></span></div>
+    <div>
+      <h1>Twin Hunt</h1>
+      <p class="tag">Two pictures. A handful of lies.</p>
+    </div>
+  </div>
+  <div class="hud" role="status">
+    <div class="stat big"><label>Remaining</label><strong id="remainCount">5 remaining</strong></div>
+    <div class="stat"><label>Found</label><strong id="foundCount">0 / 5 found</strong></div>
+    <div class="stat"><label>Time</label><strong id="timer">2:30</strong></div>
+    <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+    <div class="stat"><label>Streak</label><strong id="streak">—</strong></div>
+  </div>
+</header>
+
+<div class="timewrap"><div id="timeBar"></div></div>
+
+<main>
+  <div class="levelrow">
+    <div>
+      <h2 id="levelName">Level 1</h2>
+      <p id="levelBlurb"></p>
+    </div>
+    <div class="controls">
+      <div id="levelDots" class="dots" aria-label="Choose a scene"></div>
+      <button id="hintBtn" type="button">💡 Hint (3)</button>
+      <button id="pauseBtn" type="button">⏸ Pause</button>
+      <button id="restartBtn" type="button">↻ Restart</button>
+    </div>
+  </div>
+
+  <div id="pips" class="pips" aria-hidden="true"></div>
+
+  <section class="panels">
+    <figure>
+      <canvas id="left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div class="versus" aria-hidden="true">≠</div>
+    <figure>
+      <canvas id="right" width="560" height="420"></canvas>
+      <figcaption>The twin (with secrets)</figcaption>
+    </figure>
+  </section>
+
+  <p id="message" class="message" role="status"></p>
+  <p class="keys">Click either picture where they differ · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>1</kbd>–<kbd>6</kbd> scenes · wrong taps cost 5 seconds</p>
+</main>
+
+<div id="overlay" hidden>
+  <div class="card" id="ovStart">
+    <div class="logo big" aria-hidden="true"><span class="eye a"></span><span class="eye b"></span></div>
+    <h2>Twin Hunt</h2>
+    <p>Six hand-drawn scenes, each with a twin that is <em>almost</em> identical.
+       Spot every difference before the clock runs out — colours shift, objects
+       vanish, details quietly come and go.</p>
+    <ul class="rules">
+      <li>🎯 Click a difference on either picture to mark it</li>
+      <li>🔥 Streaks and spare seconds grow your score</li>
+      <li>💡 Three hints per scene, wrong taps cost 5 seconds</li>
+    </ul>
+    <button id="startBtn" class="primary" type="button">▶ Start hunting</button>
+  </div>
+  <div class="card" id="ovEnd" hidden>
+    <h2 id="ovTitle">Scene cleared!</h2>
+    <p id="ovText"></p>
+    <div class="row">
+      <button id="nextBtn" class="primary" type="button">Next scene →</button>
+      <button id="againBtn" type="button">↻ Replay scene</button>
+    </div>
+  </div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script type="module">
+  import { TwinHunt } from './src/game.js';
+  new TwinHunt();
+</script>
+</body>
+</html>
